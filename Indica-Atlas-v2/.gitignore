@@ -1,0 +1,7 @@
+private-cache/
+rebuild/
+.venv/
+__pycache__/
+.ruff_cache/
+*.tmp
+Private-map-review.html

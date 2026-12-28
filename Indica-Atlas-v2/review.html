@@ -1,0 +1,61 @@
+<section id="review">
+<div class="intro"><div><div class="kicker">Project Indica &nbsp; / &nbsp; Field experiments</div><h1>Which record should you check next?</h1><p id="reviewIntro">Start with two releases of Hooghly’s railway notices. Hide the June results, choose a review budget and see how many changes each strategy would have found.</p></div></div>
+<div class="line reviewtabs"><div class="switch"><button id="historical" aria-pressed="true">Notice replay</button><button id="simulate" aria-pressed="false">Site decisions</button></div><span id="reviewTag" class="kicker">Hooghly &nbsp; / &nbsp; Historical data</span></div>
+<div id="historyBox">
+<div class="workspace">
+<article class="panel">
+<div class="line"><div class="kicker">01 &nbsp; / &nbsp; Review budget</div><div class="small muted">162 comparable records · 23 changes</div></div>
+<label for="budget" class="bigread"><output id="budgetN"></output><span class="muted">records checked</span></label>
+<input type="range" id="budget" min="1" max="162" step="1" value="40" aria-label="Number of records reviewed">
+<div class="line small muted"><span>1 check</span><span>All 162</span></div>
+<div id="budgetBar" class="bench"></div>
+<p id="caption" class="footnote" aria-live="polite"></p>
+<details class="method"><summary>How to read the comparison</summary><p>Each bar counts changes in the distribution of printed shares, out of 23 in the complete set. A review means reading one schedule, regardless of page count. File order follows the original source IDs and pages.</p><p>The adaptive queue starts every mouza at one hypothetical change and one hypothetical match. It favours the largest updated fraction after every revealed result. Only reviewed outcomes enter the calculation. Means use 2,048 seeded tie orders on the same records.</p><p id="robustness"></p></details>
+</article>
+<article class="panel">
+<div class="line"><div class="kicker">02 &nbsp; / &nbsp; One replay</div><span id="stepN" class="badge"></span></div>
+<div id="nextNotice" aria-live="polite"></div>
+<div class="group"><button class="pill dark" id="reveal">Reveal June result</button><button class="pill" id="replayReset">Restart</button></div>
+<div class="reason" id="lastResult" aria-live="polite"></div>
+<div id="trace"></div>
+<p class="footnote">A seeded run illustrates individual decisions. Its outcome can differ from the averages. The printed shares are the test target. A change cannot establish a sale.</p>
+</article>
+</div>
+<div class="panel reviewbottom">
+<div class="kicker">03 &nbsp; / &nbsp; A second check</div>
+<h2>What identical percentages can hide</h2>
+<p>Three more pairs have the same share percentages but different printed name fields after standardising the text. Spelling, layout or extraction could explain the mismatch. Review both source pages before drawing a conclusion.</p>
+<div id="labelExamples" class="pillrow"></div>
+<p class="small muted">The public snapshot keeps comparison results only. The optional local viewer in the code package shows a selected plot’s map and printed entries on your device.</p>
+</div>
+</div>
+<div id="choiceBox" hidden>
+<div class="config reviewconfig">
+<label>Scenario<select id="caseSelect"><option value="equal">Equal costs</option><option value="mixed">Two costly checks</option><option value="shared">One required sheet</option></select></label>
+<label>Assumed pass rate<select id="baseRate"><option value=".4">40%</option><option value=".55">55%</option><option value=".7" selected>70%</option><option value=".85">85%</option></select></label>
+<label>Uncertainty per check<select id="spread"><option value="0">None</option><option value=".15">±15 points</option><option value=".3">±30 points</option></select></label>
+</div>
+<div id="caseNote" class="capsule"></div>
+<div class="workspace" style="margin-top:16px">
+<article class="panel">
+<div class="line"><div class="kicker">01 &nbsp; / &nbsp; Your next check</div><span id="remaining" class="small muted"></span></div>
+<div class="answer decision" id="decision" aria-live="polite"></div>
+<div class="group" id="actionRow"><button id="passed" class="pill dark">Check passes</button><button id="failed" class="pill">Check fails</button></div>
+<div id="historyTrail" class="pillrow"></div>
+<div class="line"><button id="undoStep" class="pill">Undo check</button><button id="clearStep" class="pill">Start over</button></div>
+<details class="method" id="ranking"><summary>Compare other first checks</summary><div id="costs"></div></details>
+</article>
+<article class="panel">
+<div class="line"><div class="kicker">02 &nbsp; / &nbsp; Eight possible sites</div><button id="openPlan" class="pill">See layout</button></div>
+<div id="branches"></div>
+<div class="legend"><span><i class="sw live"></i>Passed</span><span><i class="sw lost"></i>Failed</span><span><i class="sw reserve"></i>Next check</span></div>
+<p class="footnote">Each row is a minimal connected option reaching five acres. A single failed check rules out every row that requires it. No plot here has been verified as available.</p>
+</article>
+</div>
+<div class="panel reviewbottom">
+<div class="kicker">03 &nbsp; / &nbsp; At the start of the simulation</div><h2>How much work does reordering save?</h2>
+<div id="decisionBench" class="bench"></div>
+<p id="savings" class="small"></p>
+<details class="method"><summary>Which orders were compared?</summary><p id="orders"></p><p>The fixed order stops when a site passes or all sites fail. The priority list also skips any question whose answer cannot change that result. The adaptive rule can choose a new order at each step. The solver optimises both comparison lists over every possible ordering.</p><p>At nonzero uncertainty, the adaptive rule minimises the largest expected cost when the next pass chance may vary within its stated interval. The bars evaluate all three rules at the centre probabilities. The upper cost is an expectation under adverse probabilities, not a maximum number of checks.</p></details>
+</div></div>
+</section>

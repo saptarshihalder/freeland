@@ -1,0 +1,26 @@
+{
+  "park":"Falta Industrial Park, Sector V",
+  "map":"https://wbiidc.wb.gov.in/assets/pdf/Maps/Land%20Use%20Map%20of%20Sector-V-newModel.pdf",
+  "schedule":"https://wbiidc.wb.gov.in/images/pdf/plot_details.pdf",
+  "snapshot":"https://wbiidc.wb.gov.in/faltas5",
+  "base":"Thousandths of an acre. Positive single rows without part markings are used as hypothetical units. No current offer or approved consolidation is inferred.",
+  "lots":{
+    "F2":[630],"F3":[2710,160],"F4":[2030,630],"F5":[2630],"F6":[2720],"F7":[2770],"F8":[2020],"F9":[1150],
+    "G1":[1330],"G2":[410,500],"G3":[960],"G4":[820],"G5":[890],"G6":[920],"G7":[700],"G8":[1650],"G9":[650,300],"G10":[950],"G11":[730],"G12":[810],"G13":[860],"G14":[630],
+    "H1":[180],"H2":[1790,120],"H3":[1550],"H4":[1530],"H5":[110,2030],"H6":[1700],"H7":[1670],"H8":[750,950],"H9":[2130],"H10":[1670],"H11":[1670],"H12":[845,460],"H13":[2130],"H14":[1640],"H15":[1650],"H16":[770,770],"H17":[],"H18":[1600],"H19":[1630],"H20":[1785],"H21":[],"H22":[2210],"H23":[1410],
+    "I1":[],"I2":[],"I3":[],"I4":[],"I5":[],"I6":[],"I7":[1310],"I8":[1360],"I9":[1510]
+  },
+  "partial":["F2","F3","F4","G2","G9","H1","H2","H5","H8","H12","H16"],
+  "unplaced":{"C":[8830,31630]},
+  "blocks":[
+    [["F5","F6","F7","F8","F9"]],
+    [["G1"],["G8"]],
+    [["G3"],["G10"]],
+    [["G4","G5"],["G11","G12"]],
+    [["G6","G7"],["G13","G14"]],
+    [["H20"]],[["H9","H13"]],
+    [["H3","H6","H10","H14","H18","H22"]],
+    [["H4","H7","H11","H15","H19","H23"]],
+    [["I7","I8","I9"]]
+  ]
+}

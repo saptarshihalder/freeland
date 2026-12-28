@@ -1,0 +1,601 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Indica Atlas 2 · Review experiments</title>
+<style>
+:root{--paper:#f5f4ed;--text:#192f2b;--quiet:#52665f;--line:#d6dad0;--dark:#102f2c;--green:#176249;--foam:#e2ede3;--warning:#943e21;--sun:#f9e8d1;--gold:#ffdb89;--card:#fffef8;--mono:ui-monospace,Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);font:15px/1.48 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--text);font-variant-numeric:tabular-nums}
+a{color:var(--green);text-underline-offset:3px}
+button,input,select{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:transparent;border:0;padding:0}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,select:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #bb7212;outline-offset:3px}
+header{background:var(--dark);color:#f7f8e9}
+.frame{max-width:1176px;padding:0 32px;margin:auto}
+.top,.line,.group,nav,.pager,.stats,.pillrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.top,.line,.pager{justify-content:space-between}
+.top{min-height:76px;padding:12px 0;gap:18px}
+.logo{display:flex;align-items:center;gap:12px;font:500 28px/1.2 Georgia,serif;letter-spacing:-1px}
+.logo svg{width:34px;height:34px}
+.kicker,.mono{font:12px/1.45 var(--mono);letter-spacing:.07em;text-transform:uppercase}
+.top .kicker{color:#c2dbc9}
+nav{gap:26px;flex-wrap:nowrap}
+nav button{font-size:14px;display:block;color:#cadad0;border-bottom:2px solid transparent;padding:10px 0}
+nav button[aria-pressed=true]{color:#ffde95;border-color:currentColor}
+main.frame{padding-top:30px}
+section[hidden],[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+h1,h2{font:normal 38px/1.12 Georgia,serif;letter-spacing:-1px;margin:6px 0 9px}
+h2{font-size:29px}
+h3{font-size:16px;font-weight:600;letter-spacing:-.2px}
+.intro{display:flex;align-items:end;justify-content:space-between;gap:14px;margin-bottom:24px;flex-wrap:wrap}
+.intro p,.muted{color:var(--quiet)}
+.intro .kicker,.panel .kicker,.sheet .kicker{color:var(--green)}
+.intro p{max-width:720px}
+.small{font-size:13px}
+.box,.sheet,.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;min-width:0}
+.sheet,.panel{padding:22px}
+.stats{gap:0;border-block:1px solid #c8cfc3;margin:18px 0 22px;display:grid;grid-template-columns:repeat(4,1fr);padding:16px 0}
+.stats div{padding:0 24px;border-left:1px solid #c8cfc3}
+.stats div:first-child{padding-left:0;border:0}
+.stats strong{font:normal 32px/1.2 Georgia,serif;display:block;letter-spacing:-.7px}
+.stats span{font-size:13px;color:var(--quiet)}
+input:not([type=range]),select,.pill{background:var(--card);border:1px solid #cbd2c6;border-radius:7px;min-height:39px;padding:7px 11px;min-width:0}
+.pill:hover:not(:disabled){border-color:var(--green);background:var(--foam)}
+.pill{font-size:13px;font-weight:550}
+.pill.dark{background:var(--green);color:white;border-color:var(--green)}
+.pill.dark:hover{background:var(--dark)}
+.controls{display:grid;grid-template-columns:1.6fr 1fr 1fr auto;gap:10px;margin-bottom:14px}
+.controls>*{width:100%}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:18px;align-items:start}
+.pager{padding:13px 16px;font-size:13px;color:var(--quiet)}
+.row{border-top:1px solid var(--line);display:grid;grid-template-columns:84px 1fr auto;gap:10px;align-items:center;padding:13px 15px;text-align:left;width:100%;font-size:14px;line-height:1.35}
+.row b{font-weight:600}
+.row small{display:block;color:var(--quiet);margin-top:3px}
+.row:hover{background:#f3f6ed}
+.row[aria-pressed=true]{background:#e4eee5;box-shadow:inset 4px 0 var(--green)}
+.badge{font-size:12px;padding:4px 8px;border-radius:5px;display:inline-block;background:#eeeee6;color:var(--quiet)}
+.badge.warn{background:var(--sun);color:#803b1b}
+.pillrow{gap:6px;margin:14px 0}
+.sheet header{margin:-22px -22px 18px;padding:21px 22px 17px;border-radius:11px 11px 0 0}
+.sheet header h2{margin-bottom:4px}
+.sheet header .mono{color:#bfdbcb;overflow-wrap:anywhere}
+.sheet header .small{color:#e3ede5}
+.reason{background:#f4f1e5;border-radius:7px;padding:13px 15px;margin:14px 0;font-size:14px}
+.reason p+p{margin-top:8px}
+.vers{padding:16px 0;border-top:1px solid var(--line)}
+.vers .line{gap:6px}
+.vers .group{margin-top:9px;font-size:14px;gap:6px 18px}
+.vers .mono{font-size:11px;letter-spacing:.025em}
+.bar{display:flex;gap:2px;height:12px;background:#e9eee3;overflow:hidden;border-radius:3px;margin:10px 0 6px}
+.bar span{background:var(--green)}
+.bar span:nth-child(even){background:#91b396}
+.bar span:nth-child(3n){background:#d1a55f}
+.footnote{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;color:var(--quiet);font-size:13px}
+footer.frame{color:var(--quiet);padding-top:22px;padding-bottom:30px;font-size:12px}
+footer .line{border-top:1px solid var(--line);padding-top:15px}
+#plan .split{grid-template-columns:minmax(0,1.36fr) minmax(0,1fr)}
+.map{padding:18px;background:#e9ebde}
+.map .mono{color:var(--quiet)}
+.board{display:grid;gap:9px;margin:16px 0}
+.band{display:grid;gap:3px;grid-template-columns:repeat(7,minmax(0,1fr))}
+.band.g{column-gap:8px;grid-template-columns:1fr 2fr 2fr 2fr}
+.tower{display:grid;gap:3px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.tower.one{grid-template-columns:minmax(0,1fr)}
+.band.h{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.band.i{grid-template-columns:repeat(9,minmax(0,1fr))}
+.tile{background:#fcfdf5;color:#37534a;min-height:39px;font:13px var(--mono);border:1px solid #b7c5b4;border-radius:4px;display:grid;place-content:center;gap:2px;text-align:center}
+.tile small{font:11px var(--mono)}
+.tile:hover{border-color:var(--dark);box-shadow:inset 0 0 0 1px var(--dark)}
+.tile[data-paint=off],.sw.off{background:repeating-linear-gradient(-45deg,#dddfd1 0 4px,#d1d6c9 4px 5px);color:#616858;border-color:#ced3c8}
+.tile[data-paint=live],.sw.live{background:#155e4a;color:white;border-color:#155e4a}
+.tile[data-paint=reserve],.sw.reserve{background:#f3d18a;color:#4c3713;border-color:#cfac65}
+.tile[data-paint=lost],.sw.lost{background:#993e26;color:white;border-color:#993e26;text-decoration:line-through}
+.tile[aria-pressed=true]{outline:2px solid var(--dark);outline-offset:-2px}
+.legend{display:flex;align-items:center;flex-wrap:wrap;gap:6px 13px;font-size:12px}
+.sw{width:13px;height:13px;border-radius:3px;background:#fcfdf5;display:inline-block;vertical-align:-2px;margin-right:5px;border:1px solid #b7c5b4}
+.config{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:22px;align-items:end;margin:0 0 18px}
+label{display:grid;gap:6px;font-size:14px}
+input[type=range]{accent-color:var(--green);width:100%;height:30px;margin:4px 0}
+output{font-weight:600}
+#tileDetail{margin-top:14px;padding-top:13px;border-top:1px solid #c1cbba;min-height:56px;font-size:14px}
+.answer{padding:19px;background:var(--dark);color:var(--card);border-radius:10px;margin-bottom:12px}
+.answer .kicker{color:#c7ded3}
+.answer h2{color:var(--gold)}
+.loss{padding:7px 10px;font:14px var(--mono);border:1px solid #bdc9bc;border-radius:6px;background:var(--card)}
+.loss[aria-pressed=true]{background:#933921;border-color:#933921;color:#fff}
+#alternatives{display:grid;gap:6px}
+.site{padding:9px 0;border-top:1px solid var(--line);font-size:14px;gap:5px;display:flex;justify-content:space-between}
+.site.gone{text-decoration:line-through;color:#805544}
+.note{font-size:13px;color:var(--quiet);margin:13px 0}
+.capsule{padding:9px 12px;background:#eee6d4;border-radius:7px;color:#6f4521;font-size:13px}
+.methods{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.methods p{margin-top:10px}
+.formula{font:16px/1.5 var(--mono);overflow-wrap:anywhere;color:#213c32;margin:14px 0;padding:12px 14px;background:var(--foam);border-radius:5px}
+.meter{background:#e2e7da;height:9px;border-radius:2px;overflow:hidden;margin:5px 0 15px}
+.meter div{height:100%;background:#25735d}
+.meter.tan div{background:#bb8339}
+.links{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;margin:16px 0 0}
+@media(max-width:900px){.frame{padding:0 18px}.top .kicker{display:none}.split,#plan .split{grid-template-columns:1fr 1fr;gap:10px}.row{grid-template-columns:68px 1fr;padding:11px}.row .badge{grid-column:2;justify-self:start}.tile small{display:none}.map{padding:10px}.tile{font-size:12px}.stats div{padding:0 12px}.panel,.sheet{padding:15px}.sheet header{margin:-15px -15px 16px}}
+@media(max-width:750px){.top{padding:14px 0 0;gap:6px}.intro{margin-bottom:15px}.split,#plan .split,.methods{grid-template-columns:1fr}.sheet{grid-row:1}.controls{grid-template-columns:1fr 1fr}.controls input{grid-column:1/-1}.controls .pill{grid-column:1/-1}.config{grid-template-columns:1fr 1fr;gap:12px}.config label:first-child{grid-column:1/-1}nav{width:100%;gap:6px;justify-content:space-between}nav button{font-size:14px}.stats{grid-template-columns:repeat(2,1fr);gap:12px 0}.stats div:nth-child(3){border:none;padding-left:0}.row{grid-template-columns:67px 1fr auto}.row .badge{grid-column:auto}.band.i{gap:1px}.band.g,.band.h{column-gap:5px}h1{font-size:33px}main.frame{padding-top:20px}.tile{min-height:42px}.frame{padding-inline:12px}.intro p{font-size:14px}.pill,input:not([type=range]),select{font-size:15px;padding-inline:8px}.stats strong{font-size:27px}.panel h2{font-size:26px}.stats span{font-size:12px}#plan .map{padding:12px}.top .kicker{display:block;font-size:10px}}
+@media(max-width:430px){nav button{font-size:12px}.row{gap:6px;grid-template-columns:58px 1fr}.row .badge{grid-column:2}.tile{font-size:11px}.top .kicker{display:none}.config select,.controls select{font-size:14px}.band{gap:2px}.map .kicker{font-size:11px}}
+.prefs{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:12px;margin-top:20px}.prefs label{min-width:0}.prefs select,.prefs input{width:100%}
+@media(max-width:1030px){.top .kicker{display:none}nav{gap:17px}}
+@media(max-width:750px){nav{gap:7px}}
+@media(max-width:490px){nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:stretch;gap:2px}nav button{font-size:12px;line-height:1.2;overflow-wrap:anywhere} .prefs{grid-template-columns:1fr}}
+@media(max-width:360px){nav button{font-size:11px}}
+__REVIEW_CSS__
+</style>
+</head>
+<body>
+<header><div class="frame top">
+<div class="logo"><svg viewBox="0 0 36 36" fill="none" stroke="#e6ca89" stroke-width="1.8" aria-hidden="true"><path d="M3 7 18 2l15 5v21l-15 6-15-6zM3 18l15 6 15-6M18 24v10M3 7l15 6 15-6M18 13v6M10 10v10M26 10v10"/></svg>Indica Atlas</div>
+<nav aria-label="Tools"><button data-page="review" aria-pressed="true">Next check</button><button data-page="audit" aria-pressed="false">Record audit</button><button data-page="maps" aria-pressed="false">Map fit</button><button data-page="plan" aria-pressed="false">Site planner</button><button data-page="requests" aria-pressed="false">Requests</button><button data-page="research" aria-pressed="false">Model tests</button></nav>
+<span class="kicker">West Bengal &nbsp; / &nbsp; V2</span></div></header>
+<main class="frame">
+__REVIEW__
+<section id="audit" hidden>
+<div class="intro"><div><div class="kicker">Hooghly district &nbsp;·&nbsp; 21 mouzas</div><h1>Which records need a closer look?</h1><p>Compare railway and highway notices by plot. Every finding links to its source page. These notices cover selected projects and cannot establish current title or willingness to sell.</p></div></div>
+<div class="stats">
+<div><strong>1,794</strong><span>Schedules in 32 PDFs</span></div>
+<div><strong>1,606</strong><span>Distinct case and plot keys</span></div>
+<div><strong>188</strong><span>Keys in two releases</span></div>
+<div><strong>140</strong><span>Keys flagged by rules</span></div></div>
+<div class="controls">
+<input id="query" type="search" placeholder="Search plot, block, mouza or case" aria-label="Search notices">
+<select id="place" aria-label="Mouza"><option value="">All mouzas</option></select>
+<select id="filter" aria-label="Finding"><option value="review">Rule flags only</option><option value="">All records</option><option value="paired">Two releases</option><option value="vision">Model disagreements</option></select>
+<button class="pill" id="reset">Clear filters</button>
+</div>
+<div class="split">
+<div class="box"><div class="pager"><span id="hits"></span><div class="group"><button id="prev" class="pill">Previous</button><button id="next" class="pill">Next</button></div></div><div id="rows"></div></div>
+<article class="sheet" aria-live="polite" id="evidence"></article>
+</div>
+<p class="footnote">Source &nbsp;·&nbsp; <a href="https://hooghly.nic.in/land-acquisition/" target="_blank" rel="noreferrer">Hooghly District, Government of West Bengal</a>. The index covers two railway batches and one highway batch, grouped by upload folder. The index omits names and contact details. Official PDFs may contain personal details. External links require internet access.</p>
+</section>
+<section id="maps" hidden>
+<div class="intro"><div><div class="kicker">Hooghly &nbsp;·&nbsp; Highway notices</div><h1>Can small maps fit together?</h1><p>Each rectangle is the view shown in one notice. Select a source page to see how its map overlaps with others. These are relative positions on paper. A rectangle does not trace a plot.</p></div></div>
+<div class="stats"><div><strong>1,370</strong><span>Map windows tested</span></div><div><strong>7,277</strong><span>Links supported by a triangle</span></div><div><strong>1,297</strong><span>Windows in local groups</span></div><div><strong>87</strong><span>Separate local groups</span></div></div>
+<div class="config">
+<label>Mouza<select id="mapPlace"></select></label>
+<label>Local group<select id="mapGroup"></select></label>
+<label>Notice page<select id="mapPage"></select></label>
+</div>
+<div id="overlayTools" class="line" style="margin:14px 0"><div class="small" style="flex:1 1 280px" aria-live="polite" id="localHint"></div><div class="group"><span id="officialMap" class="small"></span><button id="pickPDF" class="pill dark">Open local PDF</button><input type="file" accept=".pdf,application/pdf" hidden id="pdfInput"></div></div>
+<div class="box map" style="padding:18px">
+<div class="line"><span class="kicker" id="groupDesc"></span><span class="small muted">Local drawing coordinates · No GPS scale</span></div>
+<svg id="surface" role="img" aria-label="Relative positions of the selected map windows" style="display:block;margin:9px 0;width:100%;height:clamp(235px,39vw,405px);background:#fcfcf5;border-radius:6px"></svg>
+<div class="line small"><div class="legend"><span><i class="sw live"></i>Window extent</span><span><i class="sw reserve"></i>Selected page</span><span id="legendMore">Darker areas have more overlap</span></div><div class="group"><button class="pill" id="mapPrev">Previous</button><button class="pill" id="mapNext">Next</button></div></div>
+</div>
+<div class="methods" style="margin-top:16px">
+<article class="panel"><div class="kicker">Selected notice</div><div id="mapReadout" aria-live="polite"></div><div class="pillrow"><button class="pill" id="mapInspect">Inspect the record</button><span id="mapHref"></span></div></article>
+<article class="panel"><div class="kicker">How to read this</div><p>The model ignores the map header, compares SIFT image features and tests the alignment against the underlying linework. We keep a link only if a route through a third page gives a consistent result. Fit error measures internal consistency in normalized pixels. Repeated drawings count as separate windows.</p>
+<p class="small muted">No links passed among 10,000 sampled cross-mouza pairs. This control cannot measure errors between similar drawings within a village. Some windows appear in exactly the same position. Separate groups have no common origin.</p></article>
+</div>
+</section>
+
+<section id="plan" hidden>
+<div class="intro"><div><div class="kicker">South 24 Parganas &nbsp;·&nbsp; Falta Industrial Park, Sector V</div><h1>How many plots are worth checking?</h1><p>Choose the site area and the number of setbacks to allow. The planner finds the smallest shortlist that still contains a connected site after those losses.</p></div></div>
+<div class="config">
+<label><span class="line">Minimum connected area <output id="acres"></output></span><input type="range" min="2000" max="12000" step="250" value="5000" id="target"></label>
+<label>Allow losses<select id="number"><option value="0">None</option><option value="1" selected>Any one</option><option value="2">Any two</option><option value="3">Any three</option></select></label>
+<label>What can fail together?<select id="mode"><option value="plot">One plot</option><option value="block">One map block</option><option value="source">The whole source</option></select></label>
+</div>
+<div class="split">
+<div><div class="box map">
+<div class="line"><span class="kicker">Falta V &nbsp; / &nbsp; Plot diagram</span><span class="small muted">Schematic · No survey scale</span></div>
+<div class="board" id="board" aria-label="Inspect the 54 plot labels"></div>
+<div class="legend"><span><i class="sw live"></i>Current option</span><span><i class="sw reserve"></i>Other checks</span><span><i class="sw"></i>Outside shortlist</span><span><i class="sw off"></i>Excluded</span><span><i class="sw lost"></i>Simulated loss</span></div>
+<div id="tileDetail" aria-live="polite"></div></div>
+<p class="note">The diagram uses 54 labels from a WBIIDC plan. It includes 35 single whole-plot entries, excludes 11 partial labels and leaves out 8 without matching rows. The two unplaced C entries are outside the diagram. Only same-block shared sides count.</p>
+<div class="capsule">This is a planning experiment. The 35 rows add up to 52.695 acres, while the park page reports 38.7153 available acres. The sources may differ in date or scope. No plot here is confirmed available, legally combinable or suitable for construction.</div>
+<div id="maplinks" class="links"></div>
+</div>
+<div class="panel"><div id="summary" aria-live="polite"></div>
+<div id="experiment" hidden><div class="line"><h3>Simulate a setback</h3><button class="pill" id="restore">Restore all</button></div>
+<p class="note" id="losstip"></p><div class="pillrow" id="losses"></div>
+<div id="alternatives"></div>
+<div class="reason" id="survival" aria-live="polite"></div>
+<button id="witness" class="pill dark">Show a worst case</button></div>
+<p class="footnote">The shortlist counts plot checks, not people or purchases. Each surviving plot is assumed usable in the scenario. The solver minimizes the number of checks, then their total listed area. It does not assume that plots in separate map blocks connect.</p></div></div>
+</section>
+<section id="requests" hidden>
+<div class="intro"><div><div class="kicker">Offline experiment &nbsp;·&nbsp; Fictional examples</div><h1>Let the landholder find the buyer.</h1><p>A buyer describes the project. A landholder checks the request privately and decides whether to respond. Try both roles here. No messages leave this page.</p></div></div>
+<div class="methods">
+<article class="panel">
+<div class="kicker">01 &nbsp; / &nbsp; Buyer</div><h2>Describe a purchase</h2>
+<div class="prefs">
+<label>District<select id="wantDistrict"></select></label>
+<label>Planned use<select id="wantUse"></select></label>
+<label>Smallest acceptable area in acres<input id="wantArea" type="number" step=".25" min=".25" max="100" value="2"></label>
+<label>Offer in ₹ lakh per acre<input id="wantAmount" type="number" step="1" min="1" max="1000" value="25"></label>
+</div>
+<div class="reason" id="buyerPreview" aria-live="polite"></div>
+<div class="group"><button class="pill dark" id="exportNeed">Save request file</button><button class="pill" id="loadNeed">Open request file</button><input type="file" hidden accept=".json,application/json" id="needFile"></div>
+<p class="small muted" id="fileStatus" role="status">The file contains the four buyer fields, a format label and an expiry. It expires in 30 days.</p>
+</article>
+<article class="panel">
+<div class="kicker">02 &nbsp; / &nbsp; Landholder</div><h2>Check a private preference</h2>
+<div class="prefs">
+<label>District<select id="ownDistrict"></select></label>
+<label>Use I would consider<select id="ownUse"></select></label>
+<label>Area I could discuss in acres<input id="ownArea" type="number" step=".25" min=".25" max="100" value="2.5"></label>
+<label>Minimum in ₹ lakh per acre<input id="ownAmount" type="number" step="1" min="1" max="1000" value="22"></label>
+</div>
+<div class="answer" style="margin-top:18px" aria-live="polite"><div class="kicker">Only visible on this device</div><h2 id="localResult"></h2><div id="because" class="small"></div></div>
+<div class="group"><button id="reply" class="pill dark">Preview a voluntary reply</button><button id="pass" class="pill">Dismiss</button></div>
+<div hidden id="response" class="reason" role="status"></div>
+</article></div>
+<div class="footnote">Prices are invented for testing. The example compares a single holding with one purchase request. A match says nothing about legal authority, market value, land use permission or consent. The buyer receives neither a list of matches nor a signal when someone declines. No registration, personal data or connection to the notices is required.</div>
+</section>
+<section id="research" hidden>
+<div class="intro"><div><div class="kicker">Research notes &nbsp; / &nbsp; December 2026</div><h1>How much can the data tell us?</h1><p>These tests measure consistency within a small collection of published notices. They do not validate legal ownership, survey geometry or future acquisition success.</p></div></div>
+<div class="methods">
+<article class="panel"><div class="kicker">01 &nbsp; / &nbsp; Caption recognition</div><h2>Reading a second rendition</h2><p>The map caption often repeats the LR plot number. The model learns from those repetitions and reads only the tiny image strip at inference. Here is how often the full string matched the schedule.</p><div id="metrics" style="margin-top:17px"></div>
+<p class="small muted">The highway experiment held out each of eight mouzas in turn and also removed identical test ID strings from training. Preprocessing and model choice used these results. The 13 railway mouzas test transfer to different layouts. One June page lacked a standard inset. Adaptation adds the other railway mouzas to training, still excluding test ID strings.</p></article>
+<article class="panel"><div class="kicker">02 &nbsp; / &nbsp; Changes in printed shares</div><h2>Comparing without names</h2><p>Of 188 keys paired across two railway releases, 162 passed the date, arithmetic and schedule checks. The sorted shares changed in 23. The other 26 pairs stay unscored. Comparing exact normalised name fields also flags three records among the 139 with unchanged share distributions.</p>
+<div class="formula">D = ½ Σ |a↓ᵢ − b↓ᵢ|</div>
+<p>Pad both share lists with zeros and sort them. Pairing by rank gives the smallest possible discrepancy under any relabeling of entries. For example, a single 100% entry becoming two 50% entries gives D = 50 percentage points.</p>
+<p>Different document conventions can change the entries. Even a perfect match can hide two entirely different holders.</p>
+<div class="pillrow"><button class="pill" id="adan">Inspect Adan plot 591</button></div></article>
+<article class="panel"><div class="kicker">03 &nbsp; / &nbsp; Robust land assembly</div><h2>Counting independent alternatives</h2>
+<p>For a set of plots S, let d(S) be the fewest losses that remove every connected site meeting the area target. The answer is zero if no site fits.</p><div class="formula">d(S) = 1 + minᵢ d(S ∖ {i})</div>
+<p>For individual losses we try every first deletion. Cuts add across disconnected blocks. A small dynamic program combines the cheapest subsets that achieve the requested tolerance. For shared failures the relevant unit is the entire block or source.</p>
+<p class="small muted">The rule is exact for this schematic. It ignores shape, road access, legal restrictions, prices and undisclosed dependencies.</p>
+<div class="pillrow"><button class="pill" id="demo">Test the five-acre example</button></div></article>
+<article class="panel"><div class="kicker">04 &nbsp; / &nbsp; Evidence limits</div><h2>When to stop and review</h2>
+<p>A map caption and a schedule can share the same upstream mistake. Even high-margin disagreements are review prompts. A missing suffix, a scan artifact or a reused map may explain them.</p>
+<p>Flags from date, area, share and duplicate-image checks are counted separately from model disagreements. Counts overlap. Repeated versions of the same notice are linked by block, mouza, JL, project case and the complete plot string.</p>
+<p>Automatic updates belong in a private evidence log. Indica does not replace an official register or infer contact details. This snapshot includes no messaging or personal directory.</p>
+<div class="pillrow"><button class="pill" id="dup">Inspect reused map images</button></div></article></div>
+</section>
+</main>
+<footer class="frame"><div class="line"><span>Project Indica &nbsp; / &nbsp; Independent research prototype</span><span>Offline snapshot &nbsp;·&nbsp; 28 Dec 2026 &nbsp;·&nbsp; No external requests on load</span></div></footer>
+<script>
+__PLANNER__
+__DECISIONS__
+const db=__DATA__;
+
+
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)]
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const names=s=>s.toLowerCase().replace(/\b[a-z]/g,c=>c.toUpperCase())
+const link=(url,label)=>`<a rel="noreferrer" href="${esc(url)}" target="_blank">${esc(label)}</a>`
+const fmt=n=>Number(n.toFixed(4)).toLocaleString('en-IN',{maximumFractionDigits:4})
+const colorFlag=f=>`<span class="badge warn">${esc(f)}</span>`
+function page(n){
+ all('main>section').forEach(s=>s.hidden=s.id!==n)
+ all('nav button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.page===n)))
+ window.scrollTo(0,0)
+}
+all('nav button').forEach(b=>b.onclick=()=>page(b.dataset.page))
+const explain={
+ 'Name field':'Same share distribution, different normalised name fields. Check spelling, text extraction and both source pages. A difference does not prove that the parties changed.',
+ 'Area bounds':'A printed area is zero or the acquisition exceeds the plot. Compare the two figures with the source.',
+ 'Date review':'The memo date fails the calendar check. The publication folder remains useful for ordering the files.',
+ 'Shared inset':'Two different plot keys in this PDF use identical extracted map bytes. Verify the caption and the intended extent.',
+ 'Share change':'The distribution of printed shares changed across releases. The same people might appear under different entries or roles.',
+ 'Only in Jun':'This key appears only in the June file for a case that also has a February release. It may reflect a change in coverage.',
+ 'Only in Feb':'This key appears only in the earlier file. Absence from a later list does not establish cancellation.',
+ 'Share sum':'Printed share units do not total 10,000. Missing or zero entries may reflect document conventions.',
+ 'Full or part':'The FULL or PART label and strict area equality give different signals. Rounding or project definitions can explain small gaps.',
+ 'No standard inset':'No separate standard-size map inset was detected for this schedule.',
+ 'Unscored change':'The share lists differ, but a consistency check prevents a numerical comparison.'
+}
+const ordering=Object.keys(explain),keyName=e=>names(e.mouza)+' · '+e.plot
+const readers=new Map([...db.reader,...db.external].map(r=>[r.src+'-'+r.page,r]))
+const reader=v=>readers.get(v.src+'-'+v.page)
+const anyModel=e=>e.versions.some(v=>reader(v)&&reader(v).read!==e.plot)
+const rank=r=>Math.min(100,...r.flags.map(f=>ordering.includes(f)?ordering.indexOf(f):80))
+const records=db.events.slice().sort((a,b)=>rank(a)-rank(b)||a.mouza.localeCompare(b.mouza)||a.plot.localeCompare(b.plot,'en',{numeric:true}))
+for(const m of [...new Set(records.map(e=>e.mouza))].sort())$('#place').add(new Option(names(m),m))
+for(const f of ordering){const n=records.filter(r=>r.flags.includes(f)).length;if(n)$('#filter').add(new Option(`${f} (${n})`,f))}
+let matches=[],offset=0,active=null
+const per=6
+function filter(){
+ const term=$('#query').value.trim().toUpperCase(),m=$('#place').value,f=$('#filter').value
+ matches=records.filter(r=>(!m||r.mouza===m)&&(!term||[r.mouza,r.block,r.case,r.plot].some(s=>s.includes(term)))&&(!f||(f==='review'?r.flags.length:f==='paired'?r.versions.length===2:f==='vision'?anyModel(r):r.flags.includes(f))))
+ if(term)matches.sort((a,b)=>Number(b.plot===term)-Number(a.plot===term))
+ offset=0;active=matches[0];renderRows();inspect()
+}
+function reset(f='',m='',term=''){
+ $('#query').value=term;$('#filter').value=f;$('#place').value=m;filter()
+}
+function renderRows(){
+ const count=matches.length
+ $('#hits').textContent=count?`${offset+1}–${Math.min(count,offset+per)} of ${count.toLocaleString('en-IN')} keys`:'No results'
+ $('#prev').disabled=!offset;$('#next').disabled=offset+per>=count
+ $('#rows').replaceChildren()
+ matches.slice(offset,offset+per).forEach(r=>{
+   const b=document.createElement('button')
+   b.className='row';b.setAttribute('aria-pressed',String(r===active))
+   b.innerHTML=`<b>${esc(r.plot)}</b><span>${esc(names(r.mouza))}<small>JL ${r.jl} · ${r.versions.map(v=>v.wave).join(' / ')} 2026</small></span>`+(r.flags.length?colorFlag(r.flags[0]):`<span class="badge">${anyModel(r)?'Check caption':'No rule flag'}</span>`)
+   b.onclick=()=>{active=r;all('#rows button').forEach(c=>c.setAttribute('aria-pressed',String(c===b)));inspect();if(innerWidth<=750)$('#evidence').scrollIntoView({block:'start'})}
+   $('#rows').append(b)
+ })
+}
+function version(v,r){
+ const o=reader(v),url=db.sources[v.src].url+'#page='+v.page,extra=v.related.map(n=>link(db.sources[v.src].url+'#page='+n,'Also on p. '+n)).join(' ')
+ const parts=v.spectrum?`<div class="bar" aria-hidden="true">${v.spectrum.filter(a=>a>0).map(a=>`<span style="flex:${a}"></span>`).join('')}</div><p class="small muted">Shares in percent &nbsp; ${v.spectrum.map(a=>fmt(a/100)).join(' / ')}</p>`:''
+ let visual=''
+ if(o){
+  const same=o.read===r.plot
+  visual=`<p class="note">${v.wave==='Jun'?'Highway model on rail':'Held-out caption'} &nbsp; <b>${esc(o.read||'Unclear')}</b> · ${same?'Matches':'Disagrees'}${o.kept?'':' · Low margin'}${o.adapt?`<br>After adaptation &nbsp; <b>${esc(o.adapt)}</b> · ${o.adapt===r.plot?'Matches':'Disagrees'}${o.adapt_kept?'':' · Low margin'}`:''}</p>`
+ }
+ return `<div class="vers"><div class="line"><b>${v.wave} release</b><span class="small">${link(url,'Source p. '+v.page)} ${extra}</span></div><div class="small muted">Printed date &nbsp; ${esc(v.issued||'Unreadable')}</div><div class="group"><span>Plot &nbsp;<b>${v.area} ac</b></span><span>Acquisition &nbsp;<b>${v.take} ac</b></span><span class="mono">${v.kind}</span></div>${v.entries!==null?`<p class="small muted" style="margin-top:6px">${v.entries} share ${v.entries===1?'entry':'entries'} · ${fmt(v.total)} / 10,000 units</p>`:''}${parts}${visual}</div>`
+}
+function inspect(){
+ const r=active
+ if(!r){$('#evidence').innerHTML='<h2>No matching key</h2><p>Clear the filters or try a different plot number.</p>';return}
+ let desc=r.flags.map(f=>`<p>${esc(explain[f]||f)}</p>`).join('')
+ if(r.delta!==null)desc+=`<p><b>${fmt(r.delta/100)} percentage points</b> of minimum difference between the printed distributions after the best possible pairing, ignoring names.</p>`
+ if(r.strict!==undefined)desc+=`<p>With exact normalised name fields required for pairing, the minimum difference is <b>${fmt(r.strict/100)} percentage points</b>. A spelling change can produce a large difference. This is a text check only.</p>`
+ const helper=r.strict===undefined?'':`<details class="method"><summary>Inspect map and listed parties locally</summary><p>Run this from the unzipped code folder after installing the requirements. It retrieves the two matching official files and opens a one-plot view on your computer. Use only where permitted. No names are saved to the snapshot.</p><code class="localcmd">python private_plot.py --mouza "${esc(r.mouza)}" --plot "${esc(r.plot)}" --fetch</code></details>`
+ $('#evidence').innerHTML=`<header><div class="mono">${esc(r.block)} &nbsp; / &nbsp; JL ${r.jl}</div><h2>${esc(names(r.mouza))} · Plot ${esc(r.plot)}</h2><div class="small">${esc(r.case)} &nbsp; / &nbsp; Hooghly</div></header>
+ <div class="pillrow">${r.flags.map(colorFlag).join('')||'<span class="badge">No rule flag</span>'}${anyModel(r)?colorFlag('Check caption'):''}</div>
+ ${desc?`<div class="reason">${desc}</div>`:''}${r.versions.map(v=>version(v,r)).join('')}${helper}<p class="footnote">Screening only. A discrepancy can come from the document, a change in reporting or the extraction process. No owner or sale status is inferred.</p>`
+}
+$('#query').oninput=filter;$('#place').onchange=filter;$('#filter').onchange=filter
+$('#reset').onclick=()=>reset()
+function move(step){offset+=step*per;active=matches[offset];renderRows();inspect()}
+$('#prev').onclick=()=>move(-1);$('#next').onclick=()=>move(1)
+$('#adan').onclick=()=>{reset('','ADAN','591');page('audit')}
+$('#dup').onclick=()=>{reset('Shared inset');page('audit')}
+$('#demo').onclick=()=>{$('#mode').value='plot';$('#number').value='1';$('#target').value=5000;recompute();page('plan')}
+filter()
+const d=db.falta,engine=createPlanner(d),tiles={}
+const band=(parent,name)=>{const el=document.createElement('div');el.className=name;parent.appendChild(el);return el}
+function add(parent,id){
+ const t=document.createElement('button')
+ t.className='tile';t.innerHTML=esc(id)
+ const area=d.lots[id],off=d.partial.includes(id)||!area.length
+ if(!off)t.innerHTML+=`<small>${fmt(area[0]/1000)}</small>`
+ t.setAttribute('aria-label',id+(off?' excluded':' '+fmt(area[0]/1000)+' acres'))
+ t.onclick=()=>showTile(id)
+ parent.appendChild(t);tiles[id]=t
+}
+const a=band($('#board'),'band')
+for(let i=3;i<=9;i++)add(a,'F'+i)
+const g=band($('#board'),'band g')
+for(const [i,ids] of [[1,[1,8]],[2,[2,3,9,10]],[3,[4,5,11,12]],[4,[6,7,13,14]]]){
+ let t=band(g,'tower'+(i===1?' one':''));for(let j of ids)add(t,'G'+j)
+}
+const h=band($('#board'),'band h')
+for(const ids of [['F2','H1','H8','H12','H16','H20'],[2,5,9,13,17,21],[3,6,10,14,18,22],[4,7,11,15,19,23]]){
+ const t=band(h,'tower one');for(const j of ids)add(t,typeof j==='string'?j:'H'+j)
+}
+const irow=band($('#board'),'band i')
+for(let i=1;i<=9;i++)add(irow,'I'+i)
+$('#maplinks').innerHTML=link(d.map,'WBIIDC plan')+link(d.schedule+'#page=2','Plot list pp. 2–3')+link(d.snapshot,'Park snapshot')
+let result,losses=[],mode,k,chosen='F6'
+function showTile(id){
+ chosen=id;const list=d.lots[id]
+ const desc=!list.length?'No matching row in the transcribed sector list.':d.partial.includes(id)?`Partial label. Entries of ${list.map(v=>fmt(v/1000)).join(' and ')} acres excluded because their boundaries are unknown.`:`${fmt(list[0]/1000)} acres in the published list. ${result.choice?.ids.includes(id)?'In the shortlist.':'Outside the shortlist.'}`
+ $('#tileDetail').innerHTML=`<b>${esc(id)}</b> &nbsp; ${desc}`
+ for(const [key,t] of Object.entries(tiles))t.setAttribute('aria-pressed',String(id===key))
+}
+function lossLabel(x){return mode==='plot'?x:mode==='source'?'Source':'Block '+engine.blocks[x].ids[0]}
+function recompute(){
+ const target=+$('#target').value
+ $('#acres').textContent=fmt(target/1000)+' acres'
+ k=+$('#number').value;mode=$('#mode').value;losses=[]
+ result=engine.plan(target,k,mode)
+ const c=result.choice
+ const capacity=result.maxCut?`The full diagram can withstand ${result.maxCut-1} ${mode==='plot'?'plot':mode==='block'?'block':'source'} ${result.maxCut===2?'loss':'losses'} at this target.`:'No connected set reaches this area.'
+ $('#summary').innerHTML=c?`<div class="kicker">Minimum shortlist</div><h2>${c.ids.length} plots to check</h2><p class="small muted">${c.ids.join(' · ')} &nbsp; / &nbsp; ${fmt(c.area/1000)} acres across all options</p><p class="note">${result.candidates.length} minimal site ${result.candidates.length===1?'option':'options'} in the diagram. ${capacity}</p>`:
+ `<div class="answer"><div class="kicker">No certificate</div><h2>Target cannot be guaranteed</h2><p>${mode==='source'&&k?'All entries depend on a single source. Losing that source invalidates every option.':capacity}</p></div><p class="note">Try a smaller target or lower the number of losses to cover.</p>`
+ $('#experiment').hidden=!c
+ if(c){
+   const units=mode==='plot'?c.ids:mode==='source'?['source']:[...new Set(result.sites.map(s=>s.index))]
+   $('#losstip').textContent=mode==='plot'?'Toggle a plot to withdraw it. The shortlist stays fixed.':mode==='block'?'Toggle an entire connected block. Blocks are named by their first plot.':'Remove the common source for all the listed areas.'
+   $('#losses').replaceChildren()
+   for(const id of units){
+     const btn=document.createElement('button');btn.className='loss';btn.textContent=lossLabel(id);btn.dataset.unit=id
+     btn.onclick=()=>{losses=losses.includes(id)?losses.filter(n=>n!==id):[...losses,id];if(mode==='plot')showTile(id);paint()}
+     $('#losses').append(btn)
+   }
+ }
+ paint();showTile(chosen)
+}
+function paint(){
+ const available=engine.remove(result.sites,mode,losses),winner=available[0]
+ for(const [id,t] of Object.entries(tiles)){
+   const off=!d.lots[id].length||d.partial.includes(id)
+   const removed=mode==='plot'?losses.includes(id):mode==='source'?losses.length:losses.some(j=>engine.blocks[j].ids.includes(id))
+   t.dataset.paint=off?'off':removed?'lost':winner?.ids.includes(id)?'live':result.choice?.ids.includes(id)?'reserve':'normal'
+ }
+ if(!result.choice)return
+ all('#losses button').forEach(b=>b.setAttribute('aria-pressed',String(losses.map(String).includes(b.dataset.unit))))
+ $('#alternatives').innerHTML=result.sites.map(s=>`<div class="site ${available.includes(s)?'':'gone'}"><span>${s.ids.join(' + ')}</span><b>${fmt(s.area/1000)} ac</b></div>`).join('')
+ $('#survival').innerHTML=winner?`<b>${fmt(winner.area/1000)} connected acres remain available in the scenario.</b> ${winner.ids.join(' + ')}. ${losses.length>k?'This particular loss pattern exceeds the guarantee.':`Every combination of up to ${k} ${k===1?'loss':'losses'} is covered.`}`:`<b>No option survives within this shortlist.</b> ${losses.length} lost. The wider diagram may contain other options.`
+ $('#witness').textContent='Show smallest failure set ('+result.choice.cut+')'
+ $('#restore').disabled=!losses.length
+}
+$('#target').oninput=recompute;$('#mode').onchange=recompute;$('#number').onchange=recompute
+$('#restore').onclick=()=>{losses=[];paint()}
+$('#witness').onclick=()=>{losses=result.choice.witness.slice();paint()}
+recompute()
+const metrics=[['Highway · visual reader',db.reader,'read'],['Highway · basic Tesseract crop',db.reader,'tesseract'],['Railway · highway training only',db.external,'read'],['Railway · adapted to other villages',db.external,'adapt']]
+for(const [name,arr,field] of metrics){
+ const correct=arr.filter(r=>r.truth===r[field]).length,pct=correct/arr.length*100
+ $('#metrics').innerHTML+=`<div class="line small"><b>${name}</b><span>${correct} / ${arr.length} · ${pct.toFixed(1)}%</span></div><div class="meter ${field==='read'?'':'tan'}"><div style="width:${pct}%"></div></div>`
+}
+const originalImages=Boolean(db.images)
+const decodedByFile=new Set()
+function viewSource(){
+ const id=$('#mapPlace').value
+ $('#overlayTools').hidden=originalImages
+ if(originalImages)return
+ const has=decodedByFile.has(id)
+ $('#localHint').textContent=has?'Local drawing layer active. Reload to clear it.':id==='20'?'This PDF uses JPEG 2000. Use the private rebuild command in the code bundle.':'Save this mouza’s original PDF, then open it here to align its map images on your device. No upload.'
+ $('#officialMap').innerHTML=link(db.sources[id].url,'Original PDF')
+ $('#pickPDF').hidden=has||id==='20'
+}
+async function fileImage(bytes,info){
+ const [start,n,codec,side]=info
+ if(codec==='DCTDecode'){
+  const fr=new FileReader()
+  return new Promise((resolve,reject)=>{
+    fr.onload=()=>resolve(fr.result);fr.onerror=()=>reject(Error('Cannot open the JPEG data'))
+    fr.readAsDataURL(new Blob([bytes.slice(start,start+n)],{type:'image/jpeg'}))
+  })
+ }
+ if(codec!=='FlateDecode'||!window.DecompressionStream)throw Error('This image encoding requires the bundled Python tools.')
+ const rgb=new Uint8Array(await new Response(new Blob([bytes.slice(start,start+n)]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())
+ if(rgb[0]===255&&rgb[1]===216)return fileImage(rgb.buffer,[0,rgb.length,'DCTDecode',side])
+ if(rgb.length!==side*side*3)throw Error('Unexpected size of the decoded drawing.')
+ const canvas=document.createElement('canvas')
+ canvas.width=canvas.height=side
+ const ctx=canvas.getContext('2d'),img=ctx.createImageData(side,side)
+ for(let j=0,i=0;j<rgb.length;j+=3,i+=4){img.data[i]=rgb[j];img.data[i+1]=rgb[j+1];img.data[i+2]=rgb[j+2];img.data[i+3]=255}
+ ctx.putImageData(img,0,0)
+ return canvas.toDataURL('image/png')
+}
+$('#pickPDF').onclick=()=>$('#pdfInput').click()
+$('#pdfInput').onchange=async ev=>{
+ const file=ev.target.files[0],id=$('#mapPlace').value,meta=db.offsets[id]
+ if(!file)return
+ ev.target.value=''
+ const msg=$('#localHint')
+ $('#pickPDF').disabled=true;$('#mapPlace').disabled=true
+ msg.textContent='Checking the document version on this device…'
+ try{
+   if(file.size!==meta.size)throw Error('File size differs. Select the exact original PDF for this mouza.')
+   if(!window.crypto?.subtle)throw Error('Local document verification needs a browser with Web Crypto support. Try opening the downloaded report in Chrome or Edge.')
+   const bytes=await file.arrayBuffer()
+   const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(i=>i.toString(16).padStart(2,'0')).join('')
+   if(hash!==meta.digest)throw Error('Different document version. Switching the overlay off to avoid a wrong alignment.')
+   const decoded={}
+   for(const [page,info] of Object.entries(meta.loc))decoded[id+'-'+page]=await fileImage(bytes,info)
+   db.images=Object.assign(db.images||{},decoded)
+   decodedByFile.add(id);viewSource();mapDraw()
+ }catch(err){msg.textContent=err.message}
+ finally{$('#pickPDF').disabled=false;$('#mapPlace').disabled=false}
+}
+
+
+const sheetIds=Object.keys(db.frames)
+for(const k of sheetIds)$('#mapPlace').add(new Option(names(db.frames[k].mouza),k))
+const pidx=new Map(records.flatMap(e=>e.versions.map(v=>[v.src+'-'+v.page,e])))
+const groupData=()=>db.frames[$('#mapPlace').value].groups[+$('#mapGroup').value]
+const mapRecord=p=>pidx.get($('#mapPlace').value+'-'+p)
+function mapVillage(){
+ viewSource()
+ const m=db.frames[$('#mapPlace').value]
+ $('#mapGroup').replaceChildren()
+ m.groups.forEach((g,i)=>$('#mapGroup').add(new Option(`${i+1} / ${m.groups.length} · ${Object.keys(g.poses).length} windows`,String(i))))
+ mapCluster()
+}
+function mapCluster(){
+ $('#mapPage').replaceChildren()
+ for(const p of Object.keys(groupData().poses))$('#mapPage').add(new Option(`p. ${p} · Plot ${mapRecord(p).plot}`,p))
+ mapDraw()
+}
+function mapDraw(){
+ const box=$('#surface'),g=groupData(),sel=$('#mapPage').value,sid=$('#mapPlace').value,e=mapRecord(sel)
+ const points=[],traces=[],pics=[]
+ const ids=Object.keys(g.poses)
+ for(const p of ids){
+  const [a,b,u,c,d,v]=g.poses[p]
+  const corners=[[0,0],[330,0],[330,277],[0,277]].map(([x,y])=>[a*x+b*y+u,c*x+d*y+v])
+  points.push(...corners)
+  const chosen=p===sel
+  const f=`<polygon points="${corners.map(c=>c.join(',')).join(' ')}" stroke="${chosen?'#a45612':'#1b6958'}" vector-effect="non-scaling-stroke" stroke-width="${chosen?2.5:.8}" stroke-opacity="${chosen?1:.55}" fill="${chosen?'#ffc46a':'#207a62'}" fill-opacity="${chosen?.36:.06}"></polygon>`
+  if(chosen)traces.push(f);else traces.unshift(f)
+  if(db.images){
+    const im=db.images[sid+'-'+p]
+    if(im)pics.push(`<svg x="0" y="0" width="330" height="277" viewBox="15 51 330 277" overflow="hidden" transform="matrix(${[a,c,b,d,u,v].join(' ')})"><image href="${im}" width="360" height="360"/></svg>`)
+  }
+ }
+ const xs=points.map(p=>p[0]),ys=points.map(p=>p[1]),l=Math.min(...xs),t=Math.min(...ys),w=Math.max(...xs)-l,h=Math.max(...ys)-t
+ const pad=Math.max(w,h)*.05
+ box.setAttribute('viewBox',[l-pad,t-pad,w+pad*2,h+pad*2].join(' '))
+ box.innerHTML=pics.join('')+(pics.length?traces.at(-1):traces.join(''))
+ $('#legendMore').textContent=pics.length?'Local PDF insets · Handle privately':'Darker areas have more overlap'
+ $('#groupDesc').textContent=`${ids.length} windows · ${g.edges} links · ${g.rms} px RMS`
+ $('#mapReadout').innerHTML=`<h2>${esc(names(e.mouza))} · Plot ${esc(e.plot)}</h2><p>This window is on page ${sel}. Page ${g.anchor} defines the origin of this group. Overlap means the drawings share visible features and gives no guarantee that two plots touch.</p>`
+ $('#mapHref').innerHTML=link(db.sources[sid].url+'#page='+sel,'Source p. '+sel)
+ $('#mapPrev').disabled=ids.indexOf(sel)===0
+ $('#mapNext').disabled=ids.indexOf(sel)===ids.length-1
+ $('#mapInspect').onclick=()=>{reset('',e.mouza,e.plot);page('audit')}
+}
+$('#mapPrev').onclick=()=>{$('#mapPage').selectedIndex--;mapDraw()}
+$('#mapNext').onclick=()=>{$('#mapPage').selectedIndex++;mapDraw()}
+$('#mapPlace').onchange=mapVillage;$('#mapGroup').onchange=mapCluster;$('#mapPage').onchange=mapDraw
+$('#mapPlace').value='19';mapVillage()
+
+const nowDay=()=>Math.floor(Date.now()/86400000)
+let expiry=nowDay()+30
+const districts=['Hooghly','Howrah','Nadia','South 24 Parganas']
+const uses=['Warehouse','Clinic','School','Workshop']
+for(const side of ['own','want']){
+ for(const d of districts)$('#'+side+'District').add(new Option(d,d))
+ for(const use of uses)$('#'+side+'Use').add(new Option(use,use))
+}
+const eligibleRequest=r=>!!r&&r.format==='Indica-demo-1'&&Object.keys(r).length===6&&districts.includes(r.district)&&uses.includes(r.use)&&Number.isInteger(r.quarters)&&r.quarters>=1&&r.quarters<=400&&Number.isInteger(r.lakh)&&r.lakh>=1&&r.lakh<=1000&&Number.isInteger(r.until)&&nowDay()<r.until&&r.until<=nowDay()+30
+const preferences=who=>({format:'Indica-demo-1',district:$('#'+who+'District').value,use:$('#'+who+'Use').value,quarters:4*$('#'+who+'Area').valueAsNumber,lakh:$('#'+who+'Amount').valueAsNumber,until:expiry})
+const goodMatch=(b,o)=>eligibleRequest(b)&&eligibleRequest(o)&&b.district===o.district&&b.use===o.use&&b.quarters<=o.quarters&&b.lakh>=o.lakh
+function matchNeed(){
+ const b=preferences('want'),o=preferences('own')
+ const ok=eligibleRequest(b),match=goodMatch(b,o)
+ const error='Use 0.25 to 100 acres in quarter-acre steps and whole lakh amounts from 1 to 1,000.'
+ $('#buyerPreview').textContent=ok?b.district+' · '+b.use+' · '+fmt(b.quarters/4)+' acres or more at ₹'+b.lakh+' lakh per acre. Valid until '+new Date(b.until*86400000).toISOString().slice(0,10)+' at 00:00 UTC.':expiry<=nowDay()?'Request expired. Edit the buyer fields to start a new draft.':error
+ $('#exportNeed').disabled=!ok
+ $('#localResult').textContent=match?'Possible match':!ok||!eligibleRequest(o)?'Check the inputs':'No match'
+ const reasons=[b.district!==o.district?'district':'',b.use!==o.use?'use':'',b.quarters>o.quarters?'area':'',b.lakh<o.lakh?'price':''].filter(Boolean)
+ $('#because').textContent=match?'All four preferences line up. No one has been notified.':!ok?'Review the buyer request first.':!eligibleRequest(o)?error:'Different preferences for '+reasons.join(', ')+'.'
+ $('#reply').disabled=!match
+ $('#response').hidden=true
+ $('#response').textContent=''
+}
+for(const el of all('#requests .prefs input,#requests .prefs select'))el.oninput=()=>{
+ if(el.id.startsWith('want')){expiry=nowDay()+30;$('#fileStatus').textContent='New draft. Save a fresh file to test these settings on another device.'}
+ matchNeed()
+}
+$('#reply').onclick=()=>{
+ if(!goodMatch(preferences('want'),preferences('own')))return matchNeed()
+ $('#response').hidden=false
+ $('#response').textContent='Draft only · I would consider a conversation about this project. Please share your proposed use, timing and verification process. I have made no commitment to sell.'
+}
+$('#pass').onclick=()=>{
+ $('#response').hidden=false
+ $('#response').textContent='Dismissed on this device. Nothing was sent.'
+ $('#reply').disabled=true
+ $('#localResult').textContent='Dismissed'
+ $('#because').textContent='Change any field to test another match.'
+}
+$('#exportNeed').onclick=()=>{
+ const b=preferences('want')
+ if(!eligibleRequest(b))return matchNeed()
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(b,null,2)],{type:'application/json'}))
+ a.download='Indica-demo-request.json';a.click()
+ setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+$('#loadNeed').onclick=()=>$('#needFile').click()
+$('#needFile').onchange=async e=>{
+ const file=e.target.files[0]
+ if(!file)return
+ e.target.value=''
+ try{
+   if(file.size>1500)throw Error()
+   const r=JSON.parse(await file.text())
+   if(!eligibleRequest(r))throw Error()
+   $('#wantDistrict').value=r.district;$('#wantUse').value=r.use
+   $('#wantArea').value=r.quarters/4;$('#wantAmount').value=r.lakh;expiry=r.until
+   $('#fileStatus').textContent='Request opened locally. Sender identity is unverified.'
+   matchNeed()
+ }catch{$('#fileStatus').textContent='Unsupported or expired request. The current fields have been kept.'}
+}
+matchNeed()
+;
+__INTERACTIVE__
+</script>
+</body>
+</html>
