@@ -1,0 +1,1 @@
+{"framework":null,"buildCommand":"mkdir -p dist && cp index.html fieldwork.css fieldwork.js atlas-terrain.js Indica-Atlas-v2.html Indica-Review-Study.pdf dist/","outputDirectory":"dist"}

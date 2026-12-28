@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101725"><title>Indica Atlas · Fieldwork</title><link rel="stylesheet" href="fieldwork.css"><script defer src="atlas-terrain.js"></script><script defer src="fieldwork.js"></script></head>
+<body>
+<header><a class="brand" href="./"><span class="glyph">◈</span> INDICA <b>ATLAS</b></a><span class="edition">FIELDWORK / 01</span><a class="ghost" href="Indica-Atlas-v2.html">Open research atlas ↗</a></header>
+<main>
+<section class="intro"><div><p class="eyebrow"><i></i> INDIA · INTERACTIVE RESEARCH MAP</p><h1>Fieldwork<span>.</span></h1><p class="dek">Explore India’s terrain, then zoom into West Bengal to see what real land records can and can’t tell us.</p></div><div class="progress" aria-live="polite"><span>MISSIONS COMPLETE</span><strong id="count">0 / 2</strong><div id="segments"><i></i><i></i></div></div></section>
+<div class="layout">
+<section class="map" aria-label="Interactive three-dimensional terrain of India">
+<canvas id="terrain" aria-label="Stylized terrain of India with West Bengal fieldwork markers"></canvas>
+<div class="maptag"><b id="viewname">INDIA</b><small>3D ELEVATION VIEW</small></div>
+<div id="pins"><button data-mission="0" class="pin" aria-label="Explore Hooghly">01</button><button data-mission="1" class="pin" aria-label="Explore Falta">02</button></div>
+<div class="controls" aria-label="Map controls"><button data-camera="left" aria-label="Rotate left">↶</button><button data-camera="right" aria-label="Rotate right">↷</button><button data-camera="in" aria-label="Zoom in">+</button><button data-camera="out" aria-label="Zoom out">−</button><button data-camera="reset" aria-label="Reset map">⌂</button></div>
+<div class="navigator"><button id="region">Focus West Bengal <span>↗</span></button><span class="hint">Drag to rotate · Scroll to zoom</span></div>
+<div class="legend"><span>LOWLAND</span><i></i><span>HIGH TERRAIN</span></div>
+</section>
+<aside class="panel" aria-label="Fieldwork missions">
+<p class="eyebrow">THE FIELD GUIDE</p><h2>West Bengal</h2><p class="panelintro">Two stops. One rule: follow the evidence.</p>
+<div class="missions"><button data-mission="0"><span class="badge">01</span><span><strong>Hooghly record audit</strong><small>Historical notices</small></span><span class="check">↗</span></button><button data-mission="1"><span class="badge amber">02</span><span><strong>Falta site planner</strong><small>Scenario on a real park map</small></span><span class="check">↗</span></button></div>
+<div id="brief" aria-live="polite"><span class="brief-tag">SELECT A MISSION</span><p>Pick a checkpoint to see its data and try a field exercise.</p></div>
+</aside>
+</div>
+<footer><span>Relief is vertically exaggerated. Decorative scenery is illustrative.</span><span>Terrain: <a href="https://github.com/tilezen/joerd/blob/master/docs/data-sources.md">Tilezen</a> · Outline: <a href="https://www.naturalearthdata.com/">Natural Earth</a> · Not a legal boundary map</span></footer>
+</main></body></html>
